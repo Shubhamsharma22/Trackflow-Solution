@@ -7,7 +7,7 @@ import jwt from "jsonwebtoken"
 dotenv.config()
 
 const LoginController = AsyncHandler(async (req, res) => {
-  const { Email, password } = req.body
+  const { Email, password, role } = req.body
 
   if (!Email || !password) throw new ApiError(401, "Enter Valid Credentials")
 
@@ -22,6 +22,7 @@ const LoginController = AsyncHandler(async (req, res) => {
       id: loguser._id,
       Email: loguser.Email,
       UserName: loguser.UserName,
+      role:loguser.role
     },
     process.env.JWT_Secret_Key,
     { expiresIn: "7d" }

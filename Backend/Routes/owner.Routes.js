@@ -9,11 +9,12 @@ import getMyShipments from "../Controllers/Shipment/getMyShipments.Controller.js
 import isOwner from "../Middleware/isOwner.Middleware.js"
 import isMember from "../Middleware/isMember.Middleware.js";
 import verificationToken from "../Middleware/VerifyToken.Middleware.js"
+import deleteShipment from "../Controllers/Shipment/DeleteShipment.Controller.js"
 import express from "express"
 
 const ownerRoutes = express.Router()
 
-const both =[isOwner||isMember]
+
 
 
 /**
@@ -222,5 +223,29 @@ ownerRoutes.post("/createMember",verificationToken,isOwner,createMember)
  *         description: Member not found in the owner's organizations
  */
 ownerRoutes.delete("/deleteMember/:id",verificationToken,isOwner,deleteMember)
+
+/**
+ * @openapi
+ * /api/member/shipments/{id}:
+ *   delete:
+ *     tags: [Shipments]
+ *     summary: Delete a shipment
+ *     security:
+ *       - cookieAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Shipment deleted successfully
+ *       404:
+ *         description: Shipment not found
+ */
+ownerRoutes.delete("/shipments/:id", verificationToken, isMember, deleteShipment);
+
+
 
 export default ownerRoutes

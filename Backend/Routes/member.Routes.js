@@ -1,8 +1,4 @@
 import express from "express";
-import createCarrier from "../Controllers/Carrier/createCarrier.Controllers.js";
-import deleteCarrier from "../Controllers/Carrier/DeleteCarrier.Controller.js";
-import getCarriers from "../Controllers/Carrier/getCarriers.Controller.js";
-import updateCarrier from "../Controllers/Carrier/UpdateCarrier.Controller.js";
 import createShipment from "../Controllers/Shipment/CreateShipment.Controllers.js";
 import deleteShipment from "../Controllers/Shipment/DeleteShipment.Controller.js";
 import getMemberShipments from "../Controllers/Shipment/getMemberShipments.Controller.js";
@@ -10,7 +6,6 @@ import updateShipment from "../Controllers/Shipment/UpdateShipment.controller.js
 import createTracking from "../Controllers/Tracking/createTracking.Controller.js";
 import deleteTracking from "../Controllers/Tracking/deleteTracking.Controller.js";
 import updateTracking from "../Controllers/Tracking/updateTracking.Controller.js";
-
 import getOwnersWithOrganizations from "../Controllers/Owner/getOwnersWithOrganizations.Controller.js";
 import isMember from "../Middleware/isMember.Middleware.js";
 import verificationToken from "../Middleware/VerifyToken.Middleware.js";
@@ -29,8 +24,8 @@ const memberRoutes = express.Router();
  *     responses:
  *       200:
  *         description: Carriers retrieved successfully
- */
-memberRoutes.get("/carriers", verificationToken, isMember, getCarriers);
+//  */
+// memberRoutes.get("/carriers", verificationToken, isMember, getCarriers);
 
 /**
  * @openapi
@@ -60,7 +55,7 @@ memberRoutes.get("/carriers", verificationToken, isMember, getCarriers);
  *       201:
  *         description: Carrier created successfully
  */
-memberRoutes.post("/carriers", verificationToken, isMember, createCarrier);
+// memberRoutes.post("/carriers", verificationToken, isMember, createCarrier);
 
 /**
  * @openapi
@@ -95,7 +90,7 @@ memberRoutes.post("/carriers", verificationToken, isMember, createCarrier);
  *       200:
  *         description: Carrier updated successfully
  */
-memberRoutes.put("/carriers/:id", verificationToken, isMember, updateCarrier);
+// memberRoutes.put("/carriers/:id", verificationToken, isMember, updateCarrier);
 
 /**
  * @openapi
@@ -117,7 +112,7 @@ memberRoutes.put("/carriers/:id", verificationToken, isMember, updateCarrier);
  *       404:
  *         description: Carrier not found
  */
-memberRoutes.delete("/carriers/:id", verificationToken, isMember, deleteCarrier);
+// memberRoutes.delete("/carriers/:id", verificationToken, isMember, deleteCarrier);
 
 /**
  * @openapi
@@ -202,27 +197,7 @@ memberRoutes.post("/shipments", verificationToken, isMember, validateShipment, c
  */
 memberRoutes.put("/shipments/:id", verificationToken, isMember, updateShipment);
 
-/**
- * @openapi
- * /api/member/shipments/{id}:
- *   delete:
- *     tags: [Shipments]
- *     summary: Delete a shipment
- *     security:
- *       - cookieAuth: []
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       200:
- *         description: Shipment deleted successfully
- *       404:
- *         description: Shipment not found
- */
-memberRoutes.delete("/shipments/:id", verificationToken, isMember, deleteShipment);
+
 
 /**
  * @openapi

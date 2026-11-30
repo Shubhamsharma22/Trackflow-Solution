@@ -1,5 +1,6 @@
 import express from "express"
-import loginLimitter from "../Config/rateLimit.Config.js"
+import {loginLimitter} from "../Config/rateLimit.Config.js"
+import  {RegisterLimitter}  from "../Config/rateLimit.Config.js"
 import LoginController from "../Controllers/Users/Login.Contoller.js"
 import RegisterController from "../Controllers/Users/Register.Controller.js"
 import { validateLogin } from "../Validators/login.Validator.js"
@@ -9,6 +10,7 @@ import DeleteProfileController from "../Controllers/Users/deleteProfile.Controll
 import UpdateProfileController from "../Controllers/Users/updateProfile.Controller.js"
 import LogoutController from "../Controllers/Users/Logout.Controller.js"
 import verificationToken from "../Middleware/VerifyToken.Middleware.js"
+
 const authRoute = express.Router()
 
 /**
@@ -35,7 +37,7 @@ const authRoute = express.Router()
  *       201:
  *         description: User registered successfully
  */
-authRoute.post("/register",validateRegister,RegisterController)
+authRoute.post("/register",RegisterLimitter,validateRegister,RegisterController)
 
 /**
  * @openapi

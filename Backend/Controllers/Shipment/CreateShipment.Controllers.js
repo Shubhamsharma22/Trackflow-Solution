@@ -25,9 +25,9 @@ const createShipment=AsyncHandler(async(req,res)=>{
         expectedDelivery,
         carrier}
 
-        await Shipment.create(newshipment)
+       const ship= await Shipment.create(newshipment)
 
-        res.status(201).json({message:"Shipment Created Succesfully",newshipment})
+        res.status(201).json({message:"Shipment Created Succesfully",ship})
 
 })
 

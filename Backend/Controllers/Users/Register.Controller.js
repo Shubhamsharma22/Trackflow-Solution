@@ -17,13 +17,13 @@ let newUser ={
     UserName,
     Email,
 password:hashpassword,
-role:role||"Member",
+role: ["Member", "Owner"].includes(role) ? role : "Member",
 Organization
 }
 
-await User.create(newUser)
+const saved = await User.create(newUser)
 
-res.status(201).json({message:"User Registered Succesfully",newUser})
+res.status(201).json({message:"User Registered Succesfully",user: { UserName: saved.UserName, Email: saved.Email, role: saved.role }})
 
 
 

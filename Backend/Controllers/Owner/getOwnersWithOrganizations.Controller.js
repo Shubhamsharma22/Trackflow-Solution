@@ -6,7 +6,8 @@ const getOwnersWithOrganizations = AsyncHandler(async (req, res) => {
         .populate("Owner", "UserName Email role")
         .sort({ createdAt: -1 });
 
-    const owners = [];
+    console.log(organizations)
+        const owners = [];
 
     for (const organization of organizations) {
         if (!organization.Owner) continue;

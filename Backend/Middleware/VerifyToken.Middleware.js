@@ -1,10 +1,10 @@
 import dotenv from "dotenv"
 import jwt from "jsonwebtoken"
 import ApiError from "../Utils/ApiError.Utils.js"
+import AsyncHandler from "../Utils/AsyncHandler.Utils.js"
 
 dotenv.config()
-
-const verificationToken = (req, res, next) => {
+const verificationToken = AsyncHandler((req,res,next)=>{
   const authHeader = req.headers.authorization
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -20,6 +20,8 @@ const verificationToken = (req, res, next) => {
   } catch (error) {
     res.status(401).json({ message: "Token not valid", error })
   }
-}
+})
+
+
 
 export default verificationToken
