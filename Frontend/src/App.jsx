@@ -115,10 +115,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/"
-          element={<WorkspaceLayout><Dashboard /></WorkspaceLayout>}
-        />
+        
         <Route
           path="/shipments/new"
           element={
@@ -126,6 +123,11 @@ const App = () => {
               <SideBar organizations={organizations} organizationError={organizationError} />
             </WorkspaceLayout>
           }
+        />
+
+        <Route
+          path="/dashboard"
+          element={<WorkspaceLayout><Dashboard /></WorkspaceLayout>}
         />
         <Route
           path="/shipments/:id"
@@ -151,7 +153,7 @@ const App = () => {
         path='/getOrganization/:id'
         element={<WorkspaceLayout><Organization/></WorkspaceLayout>}
 />
-<Route path="/login" element={<LoginPage />} />
+<Route path="/" element={<LoginPage />} />
         <Route path="/register" element={<RegisterUser />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

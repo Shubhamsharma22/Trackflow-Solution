@@ -39,7 +39,7 @@ const LoginPage = () => {
 
       setToken(result.token)
       setMessage(result?.message || 'Signed in successfully.')
-      navigate("/")
+      navigate("/dashboard")
       form.reset()
     } catch (error) {
       setMessage(error.message || 'Unable to reach the login service.')

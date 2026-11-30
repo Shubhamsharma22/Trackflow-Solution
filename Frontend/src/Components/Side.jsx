@@ -23,7 +23,7 @@ const Side = () => {
             <li>
               <Link
                 className={`block rounded-xl px-3 py-2.5 text-sm font-medium transition ${pathname === '/' ? 'bg-teal-300 text-slate-900 shadow-md shadow-slate-950/10' : 'text-slate-200 hover:bg-white/10 hover:text-white'}`}
-                to="/"
+                to="/dashboard"
               >
                 Shipments
               </Link>
